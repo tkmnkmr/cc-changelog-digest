@@ -1,0 +1,89 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F5F7; padding:24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Segoe UI', sans-serif;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#0F1115; border-radius:12px; overflow:hidden;">
+
+        <tr>
+          <td style="padding:28px 32px 20px 32px; border-bottom:1px solid #2A2E38;">
+            <div style="font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size:12px; color:#F5A623; letter-spacing:1px; margin:0 0 10px 0;">
+              CLAUDE CODE CHANGELOG DIGEST
+            </div>
+            <div style="font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size:30px; font-weight:700; color:#E8EAED; margin:0 0 6px 0;">
+              v2.1.345
+            </div>
+            <div style="font-size:16px; color:#E8EAED; line-height:1.6; margin:0;">
+              失敗したワークフローが再開可能に。sandbox 設定は要点検
+            </div>
+          </td>
+        </tr>
+
+        <tr id="CARD_BLOCK">
+          <td style="padding:20px 32px 0 32px;">
+            <a href="https://tkmnkmr.github.io/cc-changelog-digest/2.1.345/report.html" style="text-decoration:none;">
+              <img src="https://tkmnkmr.github.io/cc-changelog-digest/2.1.345/card.png" width="536" alt="Claude Code v2.1.345 まとめ画像"
+                   style="display:block; width:100%; max-width:536px; height:auto; border-radius:10px; border:1px solid #2A2E38;">
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:24px 32px 8px 32px;">
+            <div style="font-size:13px; font-weight:700; color:#9AA1AC; letter-spacing:0.04em; margin:0 0 12px 0;">
+              3行でわかる
+            </div>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr><td style="width:24px; font-family:ui-monospace,monospace; font-weight:800; color:#F5A623; padding:6px 8px 6px 0; vertical-align:top;">1</td><td style="padding:6px 0; font-size:14px; color:#E8EAED;">/workflows で p を押すと、失敗・中断したワークフローを続きから再開できる</td></tr><tr><td style="width:24px; font-family:ui-monospace,monospace; font-weight:800; color:#F5A623; padding:6px 8px 6px 0; vertical-align:top;">2</td><td style="padding:6px 0; font-size:14px; color:#E8EAED;">不正な管理 sandbox 設定は無視されず起動停止も。auto mode の承認も厳格化</td></tr><tr><td style="width:24px; font-family:ui-monospace,monospace; font-weight:800; color:#F5A623; padding:6px 8px 6px 0; vertical-align:top;">3</td><td style="padding:6px 0; font-size:14px; color:#E8EAED;">npm で半年前の版が入る問題や、MCP・プラグイン・フックの不具合を大量修正</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:20px 32px 8px 32px;">
+            <div style="font-size:13px; font-weight:700; color:#9AA1AC; letter-spacing:0.04em; margin:0 0 12px 0;">
+              注目トピック
+            </div>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr><td style="width:84px; padding:6px 0; vertical-align:top;"><span style="display:inline-block; background-color:#E5484D; color:#0F1115; font-family:ui-monospace,monospace; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px;">BREAKING</span></td><td style="padding:6px 0 6px 8px; font-size:14px; color:#E8EAED;">不正な管理 sandbox 設定が効くように。これまで無視された不正値が、コマンド制限や起動停止を起こしうる。claude doctor で確認。自前ランナーにも破壊的変更が複数。</td></tr><tr><td style="width:84px; padding:6px 0; vertical-align:top;"><span style="display:inline-block; background-color:#A78BFA; color:#0F1115; font-family:ui-monospace,monospace; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px;">MAJOR</span></td><td style="padding:6px 0 6px 8px; font-size:14px; color:#E8EAED;">ワークフローを途中から再開。/workflows で p を押すと再開。完了済みのエージェントは再実行されない。plan mode も必要時だけ提案するように。</td></tr><tr><td style="width:84px; padding:6px 0; vertical-align:top;"><span style="display:inline-block; background-color:#5B9DF9; color:#0F1115; font-family:ui-monospace,monospace; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px;">MODEL</span></td><td style="padding:6px 0 6px 8px; font-size:14px; color:#E8EAED;">該当なし</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:20px 32px 8px 32px;">
+            <div style="font-size:13px; font-weight:700; color:#9AA1AC; letter-spacing:0.04em; margin:0 0 10px 0;">
+              今日やること
+            </div>
+            <div style="background-color:#1C1F27; border:1px solid #2A2E38; border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.8; color:#E8EAED;">
+              管理設定で sandbox を配る管理者 → claude doctor で不正な値がないか確認する<br>auto mode で sandbox 自動許可に頼る人 → Bash の allow ルールを見直す<br>Workforce Identity の管理者 → 更新前に IdP へリダイレクト先を登録する
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:24px 32px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="border-radius:8px; background-color:#F5A623;">
+                  <a href="https://tkmnkmr.github.io/cc-changelog-digest/2.1.345/report.html" style="display:inline-block; padding:12px 22px; font-size:14px; font-weight:700; color:#1a0a0a; text-decoration:none;">
+                    詳細資料を見る
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:16px 32px 28px 32px; border-top:1px solid #2A2E38;">
+            <div style="font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size:11px; color:#5B6270; line-height:1.9;">
+              CHANGELOG: <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" style="color:#9AA1AC;">https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md</a><br>
+              Release: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" style="color:#9AA1AC;">https://github.com/anthropics/claude-code/releases/tag/v2.1.345</a><br>
+              Session: local_a219cd39-cdcd-42f2-9783-86bdcf4c8afe (Claude Code CHANGELOG ダイジェスト配信)
+            </div>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
